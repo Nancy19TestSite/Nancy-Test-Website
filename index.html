@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollow Pine Tea Company</title>
+<meta name="description" content="Loose-leaf teas, brewing tools and equipment from Hollow Pine Tea Company.">
+<script src="https://cdn.prod.us.five9.net/static/stable/chat/wrapper/index.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EDF1EA;
+    --paper-deep: #E0E7DC;
+    --ink: #1B2722;
+    --pine: #2C4637;
+    --moss: #5E7A63;
+    --amber: #A8741F;
+    --line: #C3CEBE;
+    --white: #F8FAF6;
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --text: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #16201B;
+      --paper-deep: #1E2B24;
+      --ink: #E6EDE2;
+      --pine: #A9C7B1;
+      --moss: #86A38C;
+      --amber: #D9A24B;
+      --line: #324339;
+      --white: #1E2B24;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Header */
+  header.site {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1rem 0; }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; text-decoration: none; color: var(--pine); display: flex; align-items: center; gap: .6rem; }
+  .brand svg { width: 28px; height: 28px; }
+  nav ul { list-style: none; display: flex; gap: .25rem; }
+  nav a {
+    font-family: var(--display); font-weight: 500; font-size: .98rem;
+    text-decoration: none; padding: .5rem .9rem; border-radius: 999px; display: block;
+    color: var(--ink);
+  }
+  nav a:hover { background: var(--paper-deep); }
+  nav a[aria-current="page"] { background: var(--pine); color: var(--paper); }
+  @media (prefers-color-scheme: dark) { nav a[aria-current="page"] { color: #16201B; } }
+
+  /* Pages */
+  .page { display: none; padding-bottom: 5rem; }
+  .page.active { display: block; }
+  .no-js .page { display: block; }
+
+  h1, h2, h3 { font-family: var(--display); line-height: 1.1; letter-spacing: -0.02em; color: var(--pine); }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); max-width: 16ch; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
+  .lede { font-size: 1.2rem; max-width: 52ch; margin-top: 1.25rem; }
+
+  .hero { padding: clamp(3rem, 8vw, 6rem) 0 2.5rem; }
+
+  /* Liquor colour strip */
+  .strip { display: flex; height: 54px; border-radius: 6px; overflow: hidden; margin-top: 2.5rem; border: 1px solid var(--line); }
+  .strip span { flex: 1; }
+  .strip-caption { font-size: .9rem; color: var(--moss); margin-top: .6rem; font-style: italic; }
+
+  /* Tea list */
+  .tea-group { margin-top: 3.5rem; }
+  .tea-group > header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 2px solid var(--pine); padding-bottom: .5rem; }
+  .tea-group > header p { font-size: .95rem; color: var(--moss); max-width: 40ch; text-align: right; }
+  .tea {
+    display: grid; grid-template-columns: 44px 1fr auto; gap: 1.25rem; align-items: start;
+    padding: 1.25rem 0; border-bottom: 1px solid var(--line);
+  }
+  .swatch { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); box-shadow: inset 0 -8px 12px rgba(0,0,0,.08); }
+  .tea h3 { margin-bottom: .15rem; }
+  .origin { font-size: .92rem; color: var(--moss); font-style: italic; }
+  .tea p.notes { margin-top: .35rem; max-width: 56ch; }
+  .price { font-family: var(--display); font-weight: 700; color: var(--ink); text-align: right; white-space: nowrap; }
+  .price small { display: block; font-family: var(--text); font-weight: 400; font-size: .85rem; color: var(--moss); }
+
+  /* Equipment */
+  .gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2.5rem 2rem; margin-top: 2.5rem; }
+  .gear { border-top: 2px solid var(--pine); padding-top: 1rem; }
+  .gear .art { height: 130px; display: flex; align-items: center; justify-content: center; background: var(--paper-deep); border-radius: 6px; margin-bottom: 1rem; }
+  .gear .art svg { height: 88px; width: auto; stroke: var(--pine); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .gear .row { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .gear p { margin-top: .4rem; font-size: 1rem; }
+
+  .guide { margin-top: 4rem; }
+  .guide p.intro { max-width: 58ch; margin-top: .5rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: 1rem; }
+  caption { text-align: left; position: absolute; left: -9999px; }
+  th, td { text-align: left; padding: .8rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: var(--display); font-weight: 700; color: var(--pine); border-bottom: 2px solid var(--pine); font-size: .98rem; }
+  td:first-child { font-family: var(--display); font-weight: 500; }
+  .table-scroll { overflow-x: auto; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; margin-top: 2.5rem; }
+  .contact-block + .contact-block { margin-top: 2rem; }
+  .contact-block h2 { margin-bottom: .6rem; }
+  address { font-style: normal; }
+  .hours { display: grid; grid-template-columns: auto 1fr; gap: .35rem 2rem; max-width: 22rem; }
+  .hours dt { font-family: var(--display); font-weight: 500; }
+  .hours dd { text-align: right; }
+  .panel { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 1.75rem; }
+  .panel a.mail { font-family: var(--display); font-weight: 700; font-size: 1.2rem; color: var(--pine); text-underline-offset: 4px; }
+  .btn {
+    display: inline-block; margin-top: 1.25rem; padding: .8rem 1.4rem; border-radius: 999px;
+    background: var(--pine); color: var(--paper); font-family: var(--display); font-weight: 700; text-decoration: none;
+  }
+  @media (prefers-color-scheme: dark) { .btn { color: #16201B; } }
+  .btn:hover { background: var(--amber); color: #fff; }
+
+  footer.site { border-top: 1px solid var(--line); padding: 1.75rem 0 2.5rem; font-size: .92rem; color: var(--moss); }
+  footer.site .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+
+  @media (max-width: 720px) {
+    .tea { grid-template-columns: 36px 1fr; }
+    .swatch { width: 36px; height: 36px; }
+    .price { grid-column: 2; text-align: left; }
+    .price small { display: inline; margin-left: .4rem; }
+    .tea-group > header { flex-direction: column; gap: .25rem; }
+    .tea-group > header p { text-align: left; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body class="no-js">
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#teas" aria-label="Hollow Pine Tea Company, home">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 3 L9 12 H13 L7 20 H13 L16 24 L19 20 H25 L19 12 H23 Z"/>
+        <path d="M16 24 V30"/>
+      </svg>
+      Hollow Pine
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#teas" data-link="teas">Teas</a></li>
+        <li><a href="#equipment" data-link="equipment">Brewing equipment</a></li>
+        <li><a href="#contact" data-link="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- PAGE 1: TEAS -->
+  <section class="page" id="page-teas" data-page="teas" aria-labelledby="teas-title">
+    <div class="wrap">
+      <div class="hero">
+        <h1 id="teas-title">Loose-leaf teas, sold by the 50 grams.</h1>
+        <p class="lede">We buy directly from small estates and roast, sort and pack each lot ourselves. Every tea below is in stock and ships within two working days.</p>
+        <div class="strip" role="img" aria-label="A row of colours showing how brewed tea ranges from pale green to deep red-brown">
+          <span style="background:#E4E8A8"></span>
+          <span style="background:#D3DE8A"></span>
+          <span style="background:#EDE3A6"></span>
+          <span style="background:#E6C96B"></span>
+          <span style="background:#D49A3C"></span>
+          <span style="background:#B9631F"></span>
+          <span style="background:#8E3A17"></span>
+          <span style="background:#4A1E10"></span>
+        </div>
+        <p class="strip-caption">The colour of each tea in the cup, from green to dark.</p>
+      </div>
+
+      <div class="tea-group">
+        <header>
+          <h2>Green tea</h2>
+          <p>Fresh, grassy and clean. Brew with cooler water.</p>
+        </header>
+        <article class="tea">
+          <span class="swatch" style="background:#D8E08E" aria-hidden="true"></span>
+          <div>
+            <h3>Dragon Well</h3>
+            <div class="origin">Hangzhou, Zhejiang, China</div>
+            <p class="notes">Pan-fired flat leaves with a toasted chestnut sweetness and a soft, round finish.</p>
+          </div>
+          <div class="price">$14.00<small>50 g</small></div>
+        </article>
+        <article class="tea">
+          <span class="swatch" style="background:#C9D96F" aria-hidden="true"></span>
+          <div>
+            <h3>Shizuoka Sencha</h3>
+            <div class="origin">Shizuoka, Japan</div>
+            <p class="notes">Steamed needle leaves. Bright, savoury and sea-fresh, with a lingering sweetness.</p>
+          </div>
+          <div class="price">$12.50<small>50 g</small></div>
+        </article>
+        <article class="tea">
+          <span class="swatch" style="background:#E3DB8B" aria-hidden="true"></span>
+          <div>
+            <h3>Genmaicha</h3>
+            <div class="origin">Kyoto, Japan</div>
+            <p class="notes">Sencha blended with toasted brown rice. Warm, nutty and easy to drink all day.</p>
+          </div>
+          <div class="price">$9.00<small>50 g</small></div>
+        </article>
+      </div>
+
+      <div class="tea-group">
+        <header>
+          <h2>White and floral tea</h2>
+          <p>Delicate and light. Best brewed slowly.</p>
+        </header>
+        <article class="tea">
+          <span class="swatch" style="background:#F0E9B5" aria-hidden="true"></span>
+          <div>
+            <h3>Silver Needle</h3>
+            <div class="origin">Fuding, Fujian, China</div>
+            <p class="notes">Downy buds only. Honeydew melon, fresh hay and a silky body.</p>
+          </div>
+          <div class="price">$22.00<small>50 g</small></div>
+        </article>
+        <article class="tea">
+          <span class="swatch" style="background:#E8E19A" aria-hidden="true"></span>
+          <div>
+            <h3>Jasmine Pearls</h3>
+            <div class="origin">Fuzhou, Fujian, China</div>
+            <p class="notes">Green tea hand-rolled and scented with jasmine blossoms over several nights.</p>
+          </div>
+          <div class="price">$16.00<small>50 g</small></div>
+        </article>
+      </div>
+
+      <div class="tea-group">
+        <header>
+          <h2>Oolong tea</h2>
+          <p>Partly oxidised. Layered and good for many infusions.</p>
+        </header>
+        <article class="tea">
+          <span class="swatch" style="background:#E2C45E" aria-hidden="true"></span>
+          <div>
+            <h3>Tie Guan Yin</h3>
+            <div class="origin">Anxi, Fujian, China</div>
+            <p class="notes">Rolled green oolong with orchid aroma, a creamy texture and a clean mineral finish.</p>
+          </div>
+          <div class="price">$18.00<small>50 g</small></div>
+        </article>
+        <article class="tea">
+          <span class="swatch" style="background:#D8A03F" aria-hidden="true"></span>
+          <div>
+            <h3>Dong Ding</h3>
+            <div class="origin">Nantou, Taiwan</div>
+            <p class="notes">Medium roast with notes of baked pear, caramel and a long, warming aftertaste.</p>
+          </div>
+          <div class="price">$20.00<small>50 g</small></div>
+        </article>
+      </div>
+
+      <div class="tea-group">
+        <header>
+          <h2>Black tea</h2>
+          <p>Full-bodied and malty. Takes milk well.</p>
+        </header>
+        <article class="tea">
+          <span class="swatch" style="background:#B9631F" aria-hidden="true"></span>
+          <div>
+            <h3>Keemun Mao Feng</h3>
+            <div class="origin">Qimen, Anhui, China</div>
+            <p class="notes">Smooth and winey with cocoa, dried plum and a faint trace of pine smoke.</p>
+          </div>
+          <div class="price">$13.00<small>50 g</small></div>
+        </article>
+        <article class="tea">
+          <span class="swatch" style="background:#9C4A1B" aria-hidden="true"></span>
+          <div>
+            <h3>Assam Breakfast</h3>
+            <div class="origin">Upper Assam, India</div>
+            <p class="notes">Strong, brisk and malty. A dependable morning cup, with or without milk.</p>
+          </div>
+          <div class="price">$9.50<small>50 g</small></div>
+        </article>
+      </div>
+
+      <div class="tea-group">
+        <header>
+          <h2>Aged dark tea</h2>
+          <p>Earthy and deep. Fermented and aged for years.</p>
+        </header>
+        <article class="tea">
+          <span class="swatch" style="background:#4A1E10" aria-hidden="true"></span>
+          <div>
+            <h3>Shou Pu-erh, 2016</h3>
+            <div class="origin">Menghai, Yunnan, China</div>
+            <p class="notes">Loose-leaf and aged for ten years. Rich, dark and sweet, with notes of wet earth and cacao.</p>
+          </div>
+          <div class="price">$24.00<small>50 g</small></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: EQUIPMENT -->
+  <section class="page" id="page-equipment" data-page="equipment" aria-labelledby="gear-title">
+    <div class="wrap">
+      <div class="hero">
+        <h1 id="gear-title">Everything you need to brew a good cup.</h1>
+        <p class="lede">We stock the tools we use ourselves in the tasting room. Pick a small set to start, and add to it as your tea habit grows.</p>
+      </div>
+
+      <div class="gear-grid">
+        <article class="gear">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 80 64"><path d="M10 26 H70 C70 46 58 58 40 58 C22 58 10 46 10 26 Z"/><path d="M16 20 C16 14 64 14 64 20"/><circle cx="40" cy="12" r="3"/></svg>
+          </div>
+          <div class="row"><h3>Porcelain gaiwan, 120 ml</h3><span class="price">$28</span></div>
+          <p>A lidded cup for brewing and sipping. Pour out through the gap between lid and rim for full control of each infusion.</p>
+        </article>
+
+        <article class="gear">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 90 64"><path d="M22 22 H62 C68 30 68 46 58 54 H26 C16 46 16 30 22 22 Z"/><path d="M62 28 C80 26 80 44 62 44"/><path d="M22 28 L10 24"/><path d="M34 22 C34 14 50 14 50 22"/></svg>
+          </div>
+          <div class="row"><h3>Clay teapot, 150 ml</h3><span class="price">$54</span></div>
+          <p>Unglazed clay that softens flavour over time. Keep one pot for each type of tea so the clay takes on its character.</p>
+        </article>
+
+        <article class="gear">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 80 64"><rect x="18" y="20" width="36" height="36" rx="6"/><path d="M54 28 H64 C70 28 70 46 64 46 H54"/><path d="M24 20 V12 H48 V20"/><path d="M28 36 H44 M28 44 H44"/></svg>
+          </div>
+          <div class="row"><h3>Glass teapot with infuser</h3><span class="price">$36</span></div>
+          <p>Heat-resistant glass with a removable steel basket. Good for watching rolled leaves open and for brewing larger batches.</p>
+        </article>
+
+        <article class="gear">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 90 64"><path d="M26 56 V34 C26 26 32 22 40 22 H48 C56 22 62 26 62 34 V56 Z"/><path d="M62 30 C80 14 82 10 82 10"/><path d="M26 34 C14 34 12 46 24 48"/><path d="M38 14 H52 V22 H38 Z"/></svg>
+          </div>
+          <div class="row"><h3>Gooseneck kettle, 0.8 L</h3><span class="price">$68</span></div>
+          <p>A narrow spout for a steady pour, with a built-in thermometer so you can match water to leaf.</p>
+        </article>
+
+        <article class="gear">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 90 64"><rect x="8" y="22" width="74" height="28" rx="3"/><path d="M16 30 H74 M16 38 H74 M16 44 H74" /><path d="M14 50 V58 M76 50 V58"/></svg>
+          </div>
+          <div class="row"><h3>Bamboo tea tray</h3><span class="price">$45</span></div>
+          <p>A slatted tray with a hidden drawer that catches spills and rinse water. It keeps your brewing area clean.</p>
+        </article>
+
+        <article class="gear">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 80 64"><path d="M22 18 H52 C52 38 46 52 37 52 C28 52 22 38 22 18 Z"/><path d="M52 24 C66 22 66 38 50 38"/><path d="M28 56 H46"/></svg>
+          </div>
+          <div class="row"><h3>Fairness pitcher</h3><span class="price">$18</span></div>
+          <p>Pour the whole brew into the pitcher first so every cup comes out the same strength.</p>
+        </article>
+
+        <article class="gear">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 80 64"><path d="M26 26 H54 L50 54 H30 Z"/><path d="M40 26 V8"/><path d="M34 12 L40 6 L46 12"/><path d="M32 34 H48 M33 42 H47"/></svg>
+          </div>
+          <div class="row"><h3>Matcha whisk set</h3><span class="price">$32</span></div>
+          <p>A bamboo whisk, scoop and ceramic holder for whisking ceremonial-grade matcha to a fine foam.</p>
+        </article>
+
+        <article class="gear">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 80 64"><rect x="12" y="34" width="56" height="20" rx="4"/><rect x="26" y="40" width="28" height="8" rx="2"/><path d="M24 34 C24 20 56 20 56 34"/></svg>
+          </div>
+          <div class="row"><h3>Digital scale, 0.1 g</h3><span class="price">$24</span></div>
+          <p>Measure your leaf by weight for consistent results, brew after brew.</p>
+        </article>
+
+        <article class="gear">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 80 64"><path d="M14 22 H58 C58 38 50 48 36 48 C22 48 14 38 14 22 Z"/><path d="M58 22 H72"/><path d="M22 28 H50 M24 34 H48 M28 40 H44"/></svg>
+          </div>
+          <div class="row"><h3>Fine mesh strainer</h3><span class="price">$11</span></div>
+          <p>Stainless steel with a long handle. Catches broken leaf and fine dust when you pour.</p>
+        </article>
+      </div>
+
+      <div class="guide">
+        <h2>Brewing guide</h2>
+        <p class="intro">Use these as a starting point. Taste, then change the time or the leaf amount until the cup is right for you.</p>
+        <div class="table-scroll">
+          <table>
+            <caption>Water temperature, leaf amount and steeping time for each type of tea</caption>
+            <thead>
+              <tr><th scope="col">Tea</th><th scope="col">Water</th><th scope="col">Leaf per 100 ml</th><th scope="col">First steep</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Green</td><td>75–80 °C</td><td>1.5 g</td><td>1 minute</td></tr>
+              <tr><td>White</td><td>80–85 °C</td><td>2 g</td><td>2 minutes</td></tr>
+              <tr><td>Oolong</td><td>90–95 °C</td><td>3 g</td><td>45 seconds</td></tr>
+              <tr><td>Black</td><td>95 °C</td><td>2 g</td><td>3 minutes</td></tr>
+              <tr><td>Aged dark</td><td>100 °C</td><td>4 g</td><td>20 seconds, after a quick rinse</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: CONTACT -->
+  <section class="page" id="page-contact" data-page="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="hero">
+        <h1 id="contact-title">Get in touch with Hollow Pine.</h1>
+        <p class="lede">Ask us about a tea, an order or a brewing problem. We reply to every message within one working day.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <div class="contact-block">
+            <h2>Tasting room</h2>
+            <address>
+              Hollow Pine Tea Company<br>
+              118 Alder Street, Unit 3<br>
+              Riverside District<br>
+              Postal code 000000
+            </address>
+          </div>
+          <div class="contact-block">
+            <h2>Opening hours</h2>
+            <dl class="hours">
+              <dt>Monday to Friday</dt><dd>10:00 – 18:00</dd>
+              <dt>Saturday</dt><dd>10:00 – 17:00</dd>
+              <dt>Sunday</dt><dd>12:00 – 16:00</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Write or call</h2>
+          <p style="margin-top:.75rem">For orders, wholesale and general questions:</p>
+          <p style="margin-top:.5rem"><a class="mail" href="mailto:hello@hollowpinetea.com">hello@hollowpinetea.com</a></p>
+          <p style="margin-top:1.25rem">Phone</p>
+          <p><a href="tel:+10000000000" style="font-family:var(--display);font-weight:700;font-size:1.2rem;color:var(--pine);text-underline-offset:4px">+1 (000) 000-0000</a></p>
+          <p style="margin-top:1.25rem">Wholesale enquiries</p>
+          <p><a href="mailto:wholesale@hollowpinetea.com" style="text-underline-offset:4px">wholesale@hollowpinetea.com</a></p>
+          <a class="btn" href="mailto:hello@hollowpinetea.com?subject=Question%20for%20Hollow%20Pine">Send us an email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 Hollow Pine Tea Company</span>
+    <span>Loose-leaf tea and brewing equipment</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var pages = ['teas', 'equipment', 'contact'];
+    var titles = {
+      teas: 'Teas | Hollow Pine Tea Company',
+      equipment: 'Brewing equipment | Hollow Pine Tea Company',
+      contact: 'Contact | Hollow Pine Tea Company'
+    };
+    document.body.classList.remove('no-js');
+
+    function show() {
+      var name = (location.hash || '').replace('#', '');
+      if (pages.indexOf(name) === -1) name = 'teas';
+      pages.forEach(function (p) {
+        document.getElementById('page-' + p).classList.toggle('active', p === name);
+        var link = document.querySelector('[data-link="' + p + '"]');
+        if (p === name) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      document.title = titles[name];
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', show);
+    show();
+  })();
+</script>
+<script>
+  F9.Chat.Wrapper.init({
+    cdn: 'prod',
+    integrationId: 'c3559fc0-1266-4c3c-a05c-40cada340443',
+    chatDeploymentId : '32a652b9-7f10-4598-8238-c52488d45cc2'
+  });
+</script>
+</body>
+</html>
